@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+       
+        span{
+            /* width: 1000px; */
+            font-size: 18px;
+            /* background-color: aqua; */
+            text-transform: uppercase;
+            margin: 10px;
+        }
+
+        input{
+            padding: 10px;
+            border-radius: 10px;
+
+            
+
+        }
+
+        button{
+            padding: 10px;
+            margin: 5px;
+            text-transform: capitalize;
+            border-radius: 10px;
+        }
+
+        h1{
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+  <div id="maindiv"> 
+ <input type="text" id="inp" >
+
+ 
+ <button onclick="getdata()" >data</button> <br>
+
+ <h1>temperature :<span id="temp"></span> </h1>
+ <h1>Wind :<span id="wind" ></span> <br></h1>
+ <h1>description :<span id="forcast"  ></span><br></h1>
+
+ <!-- <span id="forcast"  ></span> -->
+ <!-- <span id="day"  ></span>
+ <span id="wind"  ></span> -->
+</div> 
+
+ <script>
+
+   
+   async function getdata() {
+    let inp=document.getElementById('inp')
+    let temp=document.getElementById('temp')
+    let wind=document.getElementById('wind')
+    let forcast=document.getElementById('forcast')
+    let data1=document.getElementById('data1')
+     
+
+    try{
+
+    //     if(!inp===" "){
+    //     data1.innerHTML="fill rhe feild"
+    // } 
+
+    let res =  await fetch(`https://goweather.xyz/v2/weather/${inp}`)
+    
+    let data = await res.json()
+     console.log(data);
+     
+    temp.innerHTML = data.temperature;
+    wind.innerHTML= data.wind
+    forcast.innerHTML=data.description
+    
+    // data.forecast.map((a)=>{
+    //  day.innerHTML=a.day
+    //  temp.innerHTML=a.temperature
+    //  nwind.innerHTML=a.wind
+
+    // })
+
+    
+      
+      
+      
+
+
+
+    }catch(error){
+        console.log(error);
+        
+    }
+
+     
+
+
+}
+//   getdata()
+
+ </script>
+
+</body>
+</html>
