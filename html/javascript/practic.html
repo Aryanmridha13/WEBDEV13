@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #maindiv{
+            border: 3px solid black;
+           height: 140px;
+           width: 140px;
+            background-color: blue;
+
+           
+        }
+
+        #card{
+            /* height: 300px; */
+            padding: 30px;
+ 
+            background-color: rgb(190, 219, 25);
+            align-items: center;
+        }
+        #card h1,h3{
+            text-align: center;
+            text-transform: capitalize;
+        }
+        #card button{
+            text-align: center;
+            padding: 10px;
+            text-transform: capitalize;
+            border-radius: 15px;
+            align-items: center;
+        } 
+    </style>
+</head>
+<body>
+    
+<h1>Hello</h1>
+<div id="maindiv" >
+   
+</div >
+<button id="btn" >Click Here</button>
+
+<div id="card" >  
+    <h1>virat kohli</h1>
+    <h3 id="h3">Stranger</h3>
+    <button id="btn2">Add friend</button>
+</div>
+
+<script>
+let div = document.getElementById('maindiv')
+let btn = document.getElementById("btn")
+
+btn.addEventListener('click',()=>{
+  div.style.backgroundColor='red'
+  div.style.borderRadius='20%'
+  div.style.rotate='1130%'
+  btn.textContent='done'
+})
+// 
+let h3 = document.getElementById('h3')
+let btn2 = document.getElementById('btn2')
+let card = document.getElementById('card')
+let cnt = 0
+btn2.addEventListener('click',()=>{
+   if(cnt==0){
+     h3.innerHTML="friend"
+    h3.style.textTransform="uppercase"
+    btn2.innerHTML="remove"
+    btn2.style.textTransform='uppercase'
+    card.style.backgroundColor="green"
+    cnt = 1
+   }
+   else{
+    h3.innerHTML="stranger"
+    h3.style.textTransform="uppercase"
+    btn2.innerHTML="Add friend"
+    btn2.style.textTransform='uppercase'
+    card.style.backgroundColor="yellow"
+    cnt = 0
+   }
+})
+
+
+</script> 
+<script src="practic.js"></script>
+</body>
+</html>
