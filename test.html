@@ -47,6 +47,8 @@
  <h1>Wind :<span id="wind" ></span> <br></h1>
  <h1>description :<span id="forcast"  ></span><br></h1>
 
+ <div id="forcasts"></div>
+
  <!-- <span id="forcast"  ></span> -->
  <!-- <span id="day"  ></span>
  <span id="wind"  ></span> -->
@@ -61,6 +63,7 @@
     let wind=document.getElementById('wind')
     let forcast=document.getElementById('forcast')
     let data1=document.getElementById('data1')
+    let forcasts =document.getElementById('forcasts')
      
 
     try{
@@ -77,6 +80,13 @@
     temp.innerHTML = data.temperature;
     wind.innerHTML= data.wind
     forcast.innerHTML=data.description
+
+    forcasts.innerHTML = data.map(()=>{
+        return `
+        
+        
+        `
+    })
     
     // data.forecast.map((a)=>{
     //  day.innerHTML=a.day
